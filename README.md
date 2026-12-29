@@ -2,8 +2,29 @@
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-
 ![PHSaaS Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (TypeScript/CSS)"]
+        UI["package.json, dev-pulse-tab.tsx"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["DevPulseTab, TrendTrackerTab, LaunchIntelTab, AnalyticsTab"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["HTTP/Fetch, React"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## Getting Started
 
